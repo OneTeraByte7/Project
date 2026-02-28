@@ -2,6 +2,7 @@ services:
   - type: web
     name: argus-web
     env: python
-    branch: master
+    pythonVersion: 3.11
+    branch: main
     buildCommand: pip install --upgrade pip setuptools wheel && pip install -r backend/requirements.txt
     startCommand: bash backend/start.sh
