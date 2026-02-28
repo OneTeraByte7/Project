@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
-export function useNavigation(wsUrl = "ws://localhost:8000/stream", apiUrl = "http://localhost:8000") {
+const DEFAULT_WS = import.meta.env.VITE_WS_URL || "ws://localhost:8000/stream";
+const DEFAULT_API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+export function useNavigation(wsUrl = DEFAULT_WS, apiUrl = DEFAULT_API) {
   const [devices, setDevices] = useState({});
   const [alerts, setAlerts] = useState([]);
   const [activeAlerts, setActiveAlerts] = useState([]);
