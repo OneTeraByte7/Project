@@ -20,6 +20,7 @@ Or use get_mock_packets() in tests.
 """
 
 import asyncio
+import os
 import httpx
 import json
 import math
@@ -204,7 +205,7 @@ def build_fleet() -> List[SimDevice]:
 # ─────────────────────────────────────────────────────────────────────────────
 
 async def stream_to_api(
-    api_base: str = "http://localhost:8000",
+    api_base: str | None = None,
     interval_sec: float = 0.5,
     duration_sec: float = None,
 ):
@@ -212,6 +213,10 @@ async def stream_to_api(
     Continuously posts sensor packets to /ingest for each device.
     Runs for `duration_sec` seconds.
     """
+    # determine api base: function arg -> env var BACKEND_URL -> default localhost
+    if api_base is None:
+        api_base = os.environ.get("BACKEND_URL") or os.environ.get("VITE_API_URL") or "http://localhost:8000"
+
     fleet = build_fleet()
     end_time = (time.time() + duration_sec) if duration_sec is not None else None
     tick = 0
@@ -289,5 +294,6 @@ def get_mock_packets(n: int = 5) -> List[Dict]:
 
 if __name__ == "__main__":
     import sys
-    api = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000"
+    # priority: CLI arg -> BACKEND_URL env var -> VITE_API_URL env var -> default localhost
+    api = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("BACKEND_URL") or os.environ.get("VITE_API_URL") or "http://localhost:8000"
     asyncio.run(stream_to_api(api_base=api, interval_sec=0.25, duration_sec=None))
