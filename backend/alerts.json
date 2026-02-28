@@ -1,0 +1,6 @@
+{"alert_id": "device_beta__device_gamma", "device_a": "device_beta", "device_b": "device_gamma", "distance_m": 5.26, "severity": "CRITICAL", "ttc_sec": 35.54, "bearing_a_to_b": 350.3, "timestamp": 1772252761.8356047}
+{"alert_id": "device_alpha__device_beta", "device_a": "device_alpha", "device_b": "device_beta", "distance_m": 8.83, "severity": "WARNING", "ttc_sec": null, "bearing_a_to_b": 178.3, "timestamp": 1772252763.2844205}
+{"alert_id": "device_alpha__device_gamma", "device_a": "device_alpha", "device_b": "device_gamma", "distance_m": 16.28, "severity": "WARNING", "ttc_sec": null, "bearing_a_to_b": 50.7, "timestamp": 1772252771.0249002}
+{"alert_id": "device_delta__device_gamma", "device_a": "device_gamma", "device_b": "device_delta", "distance_m": 16.59, "severity": "WARNING", "ttc_sec": null, "bearing_a_to_b": 313.8, "timestamp": 1772252800.4155076}
+{"alert_id": "device_beta__device_delta", "device_a": "device_delta", "device_b": "device_beta", "distance_m": 9.92, "severity": "WARNING", "ttc_sec": 2.38, "bearing_a_to_b": 5.5, "timestamp": 1772253069.0822906}
+{"alert_id": "device_alpha__device_delta", "device_a": "device_delta", "device_b": "device_alpha", "distance_m": 11.81, "severity": "WARNING", "ttc_sec": null, "bearing_a_to_b": 5.1, "timestamp": 1772253077.3176873}
