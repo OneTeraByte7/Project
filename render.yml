@@ -3,12 +3,5 @@ services:
     name: argus-web
     env: python
     branch: master
-    buildCommand: pip install --upgrade pip setuptools wheel && pip install -r requirements.txt
-    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port 8000
-
-  - type: worker
-    name: argus-streamer
-    env: python
-    branch: master
-    buildCommand: pip install --upgrade pip setuptools wheel && pip install -r requirements.txt
-    startCommand: python mock_data_streamer.py
+    buildCommand: pip install --upgrade pip setuptools wheel && pip install -r backend/requirements.txt
+    startCommand: bash backend/start.sh
